@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 自适应图标底色：与图标包（android/res/values/ic_launcher_background.xml）保持一致。
-         换图标包时同步改这里，脚本 scripts/import-icon-pack.py 会自动写入。 -->
-    <color name="ic_launcher_background">#CFE3FC</color>
+    <!-- 自适应图标底色：取蓝色渐变的中段色，由 scripts/import-icon-pack.py 自动写入。
+         注意这不是"图标包给的底色"——图标包给的是浅蓝 #CFE3FC，会让图标显得缩了一圈，
+         详见该脚本开头说明。 -->
+    <color name="ic_launcher_background">#269AFA</color>
 </resources>
