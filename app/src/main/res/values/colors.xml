@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 图标底色：浅蓝，与白色单线表盘形成对比 -->
-    <color name="ic_launcher_background">#5B9BD5</color>
+    <!-- 自适应图标底色：与图标包（android/res/values/ic_launcher_background.xml）保持一致。
+         换图标包时同步改这里，脚本 scripts/import-icon-pack.py 会自动写入。 -->
+    <color name="ic_launcher_background">#CFE3FC</color>
 </resources>

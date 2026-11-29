@@ -12,7 +12,19 @@ plugins {
 // BUILD_NUMBER 是单调递增的 versionCode；两者都由构建脚本统一维护。
 val versionFile = rootProject.file("VERSION")
 val buildNumberFile = rootProject.file("BUILD_NUMBER")
-val appVersionName = if (versionFile.exists()) versionFile.readText().trim() else "0.0.0"
+// 版本号越界校验（工作区规则第 30 节）：三段各 0..99，满 100 进位。
+// 必须在配置阶段就拦住，不能等发版后才发现 0.2.100 这种写法。
+val appVersionName: String = versionFile.takeIf { it.exists() }?.readText()?.trim()
+    ?: error("缺少仓库根 VERSION 文件；版本号必须从它读取")
+appVersionName.split(".").let { parts ->
+    require(parts.size == 3) { "VERSION 必须是 X.Y.Z 三段，实际是 \"$appVersionName\"" }
+    parts.forEach { p ->
+        val n = p.toIntOrNull()
+        require(n != null && n in 0..99) {
+            "VERSION 的每一段都必须在 0..99，实际是 \"$appVersionName\"（段 \"$p\" 越界）"
+        }
+    }
+}
 val appVersionCode = if (buildNumberFile.exists()) buildNumberFile.readText().trim().toInt() else 1
 
 // ---------- 正式签名：从本地签名配置读取，缺省时不签名 ----------
